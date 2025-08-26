@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Cartas de Amor</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      overflow: hidden;
+      background: linear-gradient(to bottom, #000000, #1a1a1a, #33001a);
+      font-family: Georgia, serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* --- Pantalla inicial --- */
+    .pantalla-inicial {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(to bottom, #000000, #1a1a1a, #33001a);
+      z-index: 10;
+    }
+
+    .girasol {
+      width: 180px;
+      animation: girar 10s linear infinite;
+      cursor: pointer;
+    }
+
+    @keyframes girar {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .btn-musica {
+      margin-top: 20px;
+      padding: 12px 20px;
+      font-size: 18px;
+      background: #ff1a75;
+      border: none;
+      border-radius: 12px;
+      color: #fff;
+      cursor: pointer;
+      text-shadow: 0 0 10px #ff4da6;
+    }
+
+    /* --- Corazones flotando --- */
+    .corazon {
+      position: absolute;
+      color: #ff4da6;
+      font-size: 20px;
+      animation: flotar 6s linear infinite;
+    }
+
+    @keyframes flotar {
+      0% { transform: translateY(100vh) scale(0.5); opacity: 0; }
+      30% { opacity: 1; }
+      100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+    }
+
+    /* --- Contenido cartas --- */
+    .contenido-cartas {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 40px;
+      z-index: 1;
+    }
+
+    h1 {
+      font-size: 60px;
+      color: #ff1a75;
+      text-shadow: 0 0 10px #ff4da6, 0 0 25px #ff1a75, 0 0 40px #ff99cc;
+      margin: 0;
+    }
+
+    .contenedor {
+      display: flex;
+      gap: 40px;
+    }
+
+    .carta {
+      position: relative;
+      width: 200px;
+      height: 250px;
+      perspective: 1000px;
+      cursor: pointer;
+    }
+
+    .tapa {
+      width: 100%;
+      height: 100%;
+      background: #ff99cc;
+      border: 2px solid #ff1a75;
+      border-radius: 10px;
+      position: absolute;
+      transform-origin: top;
+      transition: transform 0.8s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+      color: #fff;
+      text-shadow: 0 0 10px #ff4da6;
+      backface-visibility: hidden;
+    }
+
+    .contenido {
+      width: 100%;
+      height: 100%;
+      background: #fff0f5;
+      border: 2px solid #ff1a75;
+      border-radius: 10px;
+      position: absolute;
+      top: 0;
+      left: 0;
+      padding: 20px;
+      text-align: center;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.8s;
+    }
+
+    input[type="checkbox"] { display: none; }
+
+    input[type="checkbox"]:checked ~ .tapa {
+      transform: rotateX(-180deg);
+    }
+    input[type="checkbox"]:checked ~ .contenido {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Pantalla inicial -->
+<div class="pantalla-inicial" id="pantalla">
+  <img src="https://cdn-icons-png.flaticon.com/512/5254/5254891.png" 
+       alt="Girasol" id="girasol"
+       style="width:150px;cursor:pointer;
+              animation: girar 6s linear infinite, brillo 2s ease-in-out infinite;
+              filter: drop-shadow(0 0 10px #fff8fc);" />
+  <button class="btn-musica" id="btnMusica"
+          style="margin-top:20px;padding:10px 20px;
+                 border:none;border-radius:8px;
+                 background:#ffd900;color:rgb(0, 0, 0);
+                 font-size:16px;cursor:pointer;">
+    🎶 PLAY MUSIC
+  </button>
+</div>
+
+<!-- Animaciones -->
+<style>
+@keyframes girar {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes brillo {
+  0%,100% { filter: drop-shadow(0 0 10px #ffffff); }
+  50% { filter: drop-shadow(0 0 25px hsl(54, 100%, 50%)); }
+}
+</style>
+
+  <!-- Música -->
+  <audio id="musica" loop>
+    <source src="Mac Miller.mp3" type="audio/mp3">
+  </audio>
+
+  <!-- Contenido cartas -->
+  <div class="contenido-cartas" id="cartas">
+    <h1>LOVE</h1>
+    <div class="contenedor">
+      <!-- Carta 1 -->
+      <label class="carta">
+        <input type="checkbox">
+        <div class="tapa">💌</div>
+        <div class="contenido">
+          Mi amor,<br><br>
+          Cada latido de mi corazón<br>
+          lleva tu nombre grabado.<br><br>
+          🌻 Siempre tuyo.
+        </div>
+      </label>
+
+      <!-- Carta 2 -->
+      <label class="carta">
+        <input type="checkbox">
+        <div class="tapa">💝</div>
+        <div class="contenido">
+          Corazón,<br><br>
+          Gracias por llenar mis días<br>
+          de luz y alegría.<br><br>
+          Te quiero . 🌹
+        </div>
+      </label>
+
+      <!-- Carta 3 -->
+      <label class="carta">
+        <input type="checkbox">
+        <div class="tapa">💕</div>
+        <div class="contenido">
+          Mi vida,<br><br>
+          Despertando cada día<br>
+          con el significado de felicidad<br>
+          en mi pantalla.<br><br>
+          Siempre aquí ✨
+        </div>
+      </label>
+    </div>
+  </div>
+
+  <script>
+    const girasol = document.getElementById("girasol");
+    const pantalla = document.getElementById("pantalla");
+    const cartas = document.getElementById("cartas");
+    const musica = document.getElementById("musica");
+    const btnMusica = document.getElementById("btnMusica");
+
+    // Iniciar música
+    btnMusica.addEventListener("click", () => {
+      musica.play();
+    });
+
+    // Cambiar de pantalla inicial a cartas
+    girasol.addEventListener("click", () => {
+      pantalla.style.display = "none";
+      cartas.style.display = "flex";
+    });
+
+    // Crear corazones flotantes
+    function crearCorazon() {
+      const corazon = document.createElement("div");
+      corazon.classList.add("corazon");
+      corazon.textContent = "❤";
+      corazon.style.left = Math.random() * 100 + "vw";
+      corazon.style.fontSize = Math.random() * 20 + 15 + "px";
+      corazon.style.animationDuration = (Math.random() * 3 + 3) + "s";
+      document.body.appendChild(corazon);
+
+      setTimeout(() => { corazon.remove(); }, 6000);
+    }
+    setInterval(crearCorazon, 500);
+  </script>
+
+</body>
+</html>
